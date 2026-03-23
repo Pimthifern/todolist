@@ -1,3 +1,50 @@
+# todolist (Next.js + Server Actions + shadcn/ui)
+
+โปรเจกต์ตัวอย่างสำหรับพัฒนา **React + Next.js (App Router)** เวอร์ชันล่าสุด โดยเน้นแนวทางแบบ Vercel:
+
+- **Server Actions** เป็นหลัก (ฟอร์ม/ปุ่มเรียก action ได้โดยตรง)
+- UI ด้วย **shadcn/ui** + Tailwind
+- ใช้ **Yarn** เป็น package manager
+- เตรียม **Docker** (dev/prod) ให้พร้อมใช้งาน
+
+## Requirements
+
+- **Node.js 20+** (แนะนำ LTS)
+- **Yarn 1.x** (โปรเจกต์ pin ไว้ที่ `yarn@1.22.22`)
+- (ถ้าจะใช้ Docker) Docker Desktop
+
+## Run แบบ local (ไม่ใช้ Docker)
+
+```bash
+yarn install
+yarn dev
+```
+
+เข้า `http://localhost:3000`
+
+## Run ด้วย Docker
+
+ดูรายละเอียดใน `docs/DOCKER.md`
+
+## โครงสร้างโปรเจกต์
+
+- `src/app/` : App Router routes + Server Components
+- `src/app/actions.ts` : Server Actions (ตัวอย่างเก็บข้อมูลด้วย cookie สำหรับเดโม)
+- `src/components/ui/` : shadcn/ui components
+- `src/lib/` : utilities (เช่น `cn()` จาก shadcn)
+
+## หมายเหตุเรื่อง storage
+
+เดโมนี้เก็บ todos ใน **HTTP-only cookie** เพื่อให้เห็น Server Actions ทำงาน end-to-end แบบไม่ต้องมี DB ก่อน
+
+- งานจริงควรเปลี่ยนเป็น DB (เช่น Postgres) + schema/migrations
+
+## เอกสารอื่น ๆ
+
+- `docs/DOCKER.md`
+- `docs/SERVER_ACTIONS.md`
+- `docs/CONVENTIONS.md`
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

@@ -1,0 +1,15 @@
+---
+description: Server Actions conventions (Next.js App Router)
+globs: src/app/**/*.ts
+alwaysApply: false
+---
+
+# Server Actions conventions
+
+- Put actions in `src/app/**/actions.ts` (or `src/app/actions.ts` for small apps).
+- Each action file must start with `"use server"`.
+- Prefer `<form action={action}>` over client fetch for simple mutations.
+- After mutations, call `revalidatePath()` (or `revalidateTag()` if using tags).
+- Do not leak secrets to the client; only return what the UI needs.
+- Validate and sanitize all untrusted inputs (`FormData`, params).
+

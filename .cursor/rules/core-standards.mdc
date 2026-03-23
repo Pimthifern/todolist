@@ -1,0 +1,14 @@
+---
+description: Core standards for this Next.js repo
+alwaysApply: true
+---
+
+# Core standards
+
+- Prefer **App Router** + **Server Components** by default.
+- Use **Server Actions** for mutations when feasible.
+- Keep modules small and focused; avoid giant components.
+- Avoid `any`; use narrow types and runtime validation at boundaries.
+- Don’t introduce `"use client"` unless needed (state/effect/browser APIs).
+- Use `@/*` alias for imports from `src/`.
+
